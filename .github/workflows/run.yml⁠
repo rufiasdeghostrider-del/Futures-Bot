@@ -1,0 +1,22 @@
+name: Futures Alert Scan
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install libraries
+        run: pip install ccxt pandas pandas-ta requests
+      - name: Run market scan
+        env:
+          TELEGRAM_TOKEN: ${{ 5630556375:AAHzkdAULeO1IpEcSGE6-PjtO8GK1Uw96YY }}
+          TELEGRAM_CHAT_ID: ${{ 1897516828 }}
+        run: python bot.py
